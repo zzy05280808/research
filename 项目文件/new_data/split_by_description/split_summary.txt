@@ -1,0 +1,277 @@
+数据拆分汇总报告
+==================================================
+
+原始文件: /Users/joey/Downloads/projects/时序预测+张卓伊/项目文件/new_data/bin-sensors-ubidots-historical.csv
+总记录数: 250008
+拆分后的文件数: 67
+
+各文件详情:
+--------------------------------------------------
+位置: Broulee Skate Park #1
+  文件: Broulee Skate Park #1.csv
+  记录数: 5652
+
+位置: North Park Batemans Bay BBQ Area #1
+  文件: North Park Batemans Bay BBQ Area #1.csv
+  记录数: 5500
+
+位置: Outside Bridge Plaza Entry/Exit
+  文件: Outside Bridge Plaza Entry_Exit.csv
+  记录数: 5493
+
+位置: Outside Starfish Deli
+  文件: Outside Starfish Deli.csv
+  记录数: 5486
+
+位置: Outside Golden Dragon Restaurant
+  文件: Outside Golden Dragon Restaurant.csv
+  记录数: 5466
+
+位置: North Park Batemans Bay Bridge #1
+  文件: North Park Batemans Bay Bridge #1.csv
+  记录数: 5433
+
+位置: Clyde St next to toilet block. West near Boat ramp
+  文件: Clyde St next to toilet block. West near Boat ramp.csv
+  记录数: 5418
+
+位置: South Side Innes Boat Shed
+  文件: South Side Innes Boat Shed.csv
+  记录数: 5405
+
+位置: North Park Batemans Bay Toilet Block #2
+  文件: North Park Batemans Bay Toilet Block #2.csv
+  记录数: 5400
+
+位置: Outside St George Bank
+  文件: Outside St George Bank.csv
+  记录数: 5397
+
+位置: North Park Batemans Bay Toilet Block #1
+  文件: North Park Batemans Bay Toilet Block #1.csv
+  记录数: 5389
+
+位置: Mariners Car Park Entry/Exit
+  文件: Mariners Car Park Entry_Exit.csv
+  记录数: 5374
+
+位置: North Park Batemans Bay Bridge #2
+  文件: North Park Batemans Bay Bridge #2.csv
+  记录数: 5327
+
+位置: Clyde St at Boat Ramp.
+  文件: Clyde St at Boat Ramp..csv
+  记录数: 5320
+
+位置: Clyde St near Metal Monument under Bridge
+  文件: Clyde St near Metal Monument under Bridge.csv
+  记录数: 5290
+
+位置: Traffic Lights Near Village Centre
+  文件: Traffic Lights Near Village Centre.csv
+  记录数: 5289
+
+位置: Opposite Bait & Tackle
+  文件: Opposite Bait & Tackle.csv
+  记录数: 5280
+
+位置: Outside Blandford Centre
+  文件: Outside Blandford Centre.csv
+  记录数: 5264
+
+位置: Outside Annetts Arcade
+  文件: Outside Annetts Arcade.csv
+  记录数: 5260
+
+位置: Outside Fenning Place
+  文件: Outside Fenning Place.csv
+  记录数: 5255
+
+位置: Internal Paper Bin Sensor-01
+  文件: Internal Paper Bin Sensor-01.csv
+  记录数: 5213
+
+位置: North Park Batemans Bay BBQ Area #2
+  文件: North Park Batemans Bay BBQ Area #2.csv
+  记录数: 5140
+
+位置: Outside Ray White Real Estate
+  文件: Outside Ray White Real Estate.csv
+  记录数: 5084
+
+位置: Clyde St Just East & opposite Camera below Bridge
+  文件: Clyde St Just East & opposite Camera below Bridge.csv
+  记录数: 5037
+
+位置: Promenade Near Esplanade Hotel
+  文件: Promenade Near Esplanade Hotel.csv
+  记录数: 4979
+
+位置: Broulee Carters Store #1
+  文件: Broulee Carters Store #1.csv
+  记录数: 4922
+
+位置: Promenade Outside Mariners Hotel
+  文件: Promenade Outside Mariners Hotel.csv
+  记录数: 4891
+
+位置: Promenade Behind Post Office
+  文件: Promenade Behind Post Office.csv
+  记录数: 4870
+
+位置: Stockland Bus Stop #2
+  文件: Stockland Bus Stop #2.csv
+  记录数: 4628
+
+位置: Internal Paper Bin Sensor-02
+  文件: Internal Paper Bin Sensor-02.csv
+  记录数: 4534
+
+位置: Nth Moruya BBQ Area near boat shed #1
+  文件: Nth Moruya BBQ Area near boat shed #1.csv
+  记录数: 4381
+
+位置: Broulee Opposite Train St #2
+  文件: Broulee Opposite Train St #2.csv
+  记录数: 4100
+
+位置: Nth Moruya BBQ Area near boat shed #2
+  文件: Nth Moruya BBQ Area near boat shed #2.csv
+  记录数: 3970
+
+位置: Moruya Main Street Harris Scarf
+  文件: Moruya Main Street Harris Scarf.csv
+  记录数: 3950
+
+位置: Broulee Opposite 49 Coronation Drive #2
+  文件: Broulee Opposite 49 Coronation Drive #2.csv
+  记录数: 3942
+
+位置: Narooma Skate Park
+  文件: Narooma Skate Park.csv
+  记录数: 3878
+
+位置: North Head Drive opposite horses #3
+  文件: North Head Drive opposite horses #3.csv
+  记录数: 3864
+
+位置: Moruya Main Street Moruya EATS
+  文件: Moruya Main Street Moruya EATS.csv
+  记录数: 3604
+
+位置: AckWBB2 Pos 3
+  文件: AckWBB2 Pos 3.csv
+  记录数: 3494
+
+位置: Moruya River Opposite Bowling Club
+  文件: Moruya River Opposite Bowling Club.csv
+  记录数: 3470
+
+位置: AckWBB1 Pos 2
+  文件: AckWBB1 Pos 2.csv
+  记录数: 3434
+
+位置: Broulee - Coronation Dr Toilet #2
+  文件: Broulee - Coronation Dr Toilet #2.csv
+  记录数: 3420
+
+位置: AckWBB1 Pos 5
+  文件: AckWBB1 Pos 5.csv
+  记录数: 3378
+
+位置: Broulee Surf Club #1
+  文件: Broulee Surf Club #1.csv
+  记录数: 3363
+
+位置: Outside Narooma Chinese Restaurant
+  文件: Outside Narooma Chinese Restaurant.csv
+  记录数: 3281
+
+位置: Stocklands Bus Stop #1
+  文件: Stocklands Bus Stop #1.csv
+  记录数: 3121
+
+位置: Broulee Surf Club #2
+  文件: Broulee Surf Club #2.csv
+  记录数: 2888
+
+位置: AckWBB3 Pos 3
+  文件: AckWBB3 Pos 3.csv
+  记录数: 2569
+
+位置: Moruya Main Street Apex Park
+  文件: Moruya Main Street Apex Park.csv
+  记录数: 2529
+
+位置: Broulee Opposite Fraser Gray Real Estate
+  文件: Broulee Opposite Fraser Gray Real Estate.csv
+  记录数: 2458
+
+位置: Outside Batemans Bay Ice Creamery
+  文件: Outside Batemans Bay Ice Creamery.csv
+  记录数: 2346
+
+位置: Broulee Opposite Coronation Drive #1
+  文件: Broulee Opposite Coronation Drive #1.csv
+  记录数: 2298
+
+位置: AckWBB3 Pos 4
+  文件: AckWBB3 Pos 4.csv
+  记录数: 2103
+
+位置: Moruya Main St COMM Bank
+  文件: Moruya Main St COMM Bank.csv
+  记录数: 2059
+
+位置: Moruya Heads Preddys Wharf #1
+  文件: Moruya Heads Preddys Wharf #1.csv
+  记录数: 1509
+
+位置: Broulee Surf Club #3
+  文件: Broulee Surf Club #3.csv
+  记录数: 1261
+
+位置: Moruya Main Street - Sports First
+  文件: Moruya Main Street - Sports First.csv
+  记录数: 575
+
+位置: Broulee Mc Nee St Beach Access Bin
+  文件: Broulee Mc Nee St Beach Access Bin.csv
+  记录数: 451
+
+位置: Broulee - Coronation Dr Toilet #1
+  文件: Broulee - Coronation Dr Toilet #1.csv
+  记录数: 398
+
+位置: Moruya River Park Bin 2
+  文件: Moruya River Park Bin 2.csv
+  记录数: 313
+
+位置: Opposite Batemans Bay Ice Creamery
+  文件: Opposite Batemans Bay Ice Creamery.csv
+  记录数: 200
+
+位置: Narooma  McMIllian Road
+  文件: Narooma  McMIllian Road.csv
+  记录数: 89
+
+位置: Moruya Albert Park Rotunda
+  文件: Moruya Albert Park Rotunda.csv
+  记录数: 39
+
+位置: Moruya River Park Bin 1
+  文件: Moruya River Park Bin 1.csv
+  记录数: 30
+
+位置: Moruya Main St Old Bakery
+  文件: Moruya Main St Old Bakery.csv
+  记录数: 27
+
+位置: Bus Stop Opposite Lynch’s Hotel
+  文件: Bus Stop Opposite Lynch’s Hotel.csv
+  记录数: 5
+
+位置: Moruya Swans Takeaway
+  文件: Moruya Swans Takeaway.csv
+  记录数: 5
+

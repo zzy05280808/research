@@ -1,0 +1,13 @@
+.venv/
+venv/
+venv_mac/
+__pycache__/
+*.pyc
+.DS_Store
+*.zip
+*.log
+.mpl/
+项目文件/.mpl/
+项目文件/.venv/
+项目文件/venv/
+项目文件/venv_mac/

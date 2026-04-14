@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>draft1 Related Work</title>
+  <style>
+    body {
+      font-family: "Times New Roman", "Songti SC", serif;
+      margin: 36px;
+      line-height: 1.6;
+      font-size: 12pt;
+    }
+    h1, h2, h3 {
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+    p {
+      margin: 8px 0;
+      text-align: justify;
+    }
+    ul {
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+    li {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Related Work Draft 1</h1>
+  <p><strong>用途：</strong>本文件用于 FCS 投稿草稿中的 Related Work 双语初稿，可直接摘入正文并再按版面要求压缩。</p>
+
+  <h2>中文初稿</h2>
+
+  <h3>2 Related Work</h3>
+  <p>
+    现有研究与本文最相关的文献主要分为四类：智慧垃圾管理与智能垃圾桶系统、不规则时间序列建模、时空图神经网络，以及通用时间序列预测模型。与传统仅关注路线优化或单桶状态监测的工作不同，本文面对的是一个更具综合性的预测场景：多个垃圾桶节点同时上报、采样间隔显著不规则、不同桶之间样本量呈长尾分布，并且相邻站点之间可能存在空间相关性。因此，仅依赖规则采样假设或单一桶级建模的方案，往往难以在真实部署环境中稳定泛化。
+  </p>
+
+  <h3>2.1 Smart Waste Management and Bin Fill-Level Forecasting</h3>
+  <p>
+    在智慧城市与市政物联网场景中，垃圾桶传感器、无线通信和数据驱动调度逐渐成为智能垃圾管理系统的核心组成部分。面向该方向的综述研究已从系统架构、传感器设计、通信协议、边缘设备以及车辆路径规划等角度进行了系统梳理，并指出“实时状态感知 + 预测驱动调度”是未来智能环卫系统的重要趋势[1-3]。其中，Arthur 等[2]总结了智能垃圾桶系统从硬件感知到深度学习分析的演进路径，说明智能垃圾桶研究正在从静态阈值报警转向具备预测能力的数据智能系统；Sosunova 和 Porras[3]则强调了 IoT 平台、云服务和调度优化在城市级垃圾管理中的协同作用。
+  </p>
+  <p>
+    与综述性研究相比，直接面向垃圾桶满溢程度预测的工作相对有限。Ferrer 和 Alba 提出的 BIN-CT 系统[4]将容器填充率预测与收运路径优化结合起来，是该领域较早的代表性工作之一；其核心价值在于证明了容器级预测能够为后续路径优化带来显著收益。Ahmed 等[5]进一步比较了 1D-CNN、LSTM、GRU 和 Bi-LSTM 等深度模型在智能垃圾桶状态预测中的表现，说明序列模型在垃圾状态预测中具有可行性。较新的研究开始利用更大规模、多类别或更高频的 IoT 数据进行建模，例如基于数千个回收箱和千万级记录的实时垃圾预测框架[6]，表明数据规模和预测粒度正在持续扩大。
+  </p>
+  <p>
+    然而，上述工作大多集中于规则频率数据、单桶或单区域预测，较少系统处理两个在真实部署中尤为突出的难点：一是传感器回传时间高度不规则，二是不同桶之间数据量严重不平衡。本文正是在这一背景下，将垃圾桶预测问题重新表述为“多节点不规则时间序列预测”问题，并进一步引入空间邻接关系和分层评测，以更贴近真实市政 IoT 环境。
+  </p>
+
+  <h3>2.2 Learning from Irregularly Sampled Time Series</h3>
+  <p>
+    不规则采样时间序列近年来已成为机器学习的重要研究方向。Shukla 和 Marlin 的综述[7]指出，现有方法大体可分为离散化、插值、递归建模、连续时间动力系统以及注意力机制等几类，其共同目标是在不强行重采样的前提下保留真实的时间间隔语义。对本文任务而言，时间间隔本身并不是普通辅助特征，而是决定历史观测可信度和时序依赖强度的关键信号。
+  </p>
+  <p>
+    在不规则时序建模方法中，GRU-D[8]是最具代表性的工作之一。该方法通过显式的指数衰减机制，根据时间间隔对输入和隐状态进行修正，从而建模观测信息随时间推移而“过时”的现象。这一思想对传感器监测场景尤为重要，因为较长的采样间隔往往意味着上一次观测对当前状态的解释力下降。另一方面，Time2Vec[9]提出了可学习的时间表示，将时间映射为线性项与周期项的组合，为时间模式的连续表示提供了简洁而有效的框架。mTAN[10]则从注意力建模的角度处理不规则采样，通过连续时间嵌入和时间感知注意力提升了对异步观测的建模能力。
+  </p>
+  <p>
+    更进一步的连续时间方法，如 Latent ODE[11] 和 Neural CDE[12]，尝试用微分方程刻画隐状态在观测间隔中的连续演化，具有较强的理论优雅性与建模灵活性，但通常伴随更高的训练和推理成本。相比之下，本文采用的 TISE 模块更强调在实际 IoT 预测场景中的可解释性与计算可行性：它结合了周期编码、指数衰减和线性时间映射，并通过门控机制对输入特征进行时间感知调制。这一设计可以被视为对 Time2Vec 与 GRU-D 两条技术路线的任务化融合，更适合样本规模有限、采样频率多变且需要稳定部署的垃圾桶传感器数据。
+  </p>
+
+  <h3>2.3 Spatial-Temporal Graph Learning for Urban Sensing</h3>
+  <p>
+    随着城市感知数据规模不断扩大，图神经网络已成为建模空间相关性的主流方法之一。Graph Attention Networks (GAT)[13] 通过注意力机制自适应聚合邻居信息，避免了固定图卷积中统一邻居权重的局限；DCRNN[14] 和 STGCN[15] 则在交通预测等任务中验证了“图结构 + 时序建模”在捕获时空依赖方面的有效性。相关综述研究进一步指出，时空图神经网络已经广泛应用于交通、环境、气象和公共安全等城市计算任务[16]。
+  </p>
+  <p>
+    对于垃圾桶填充率预测问题，空间依赖虽然不像道路流量那样具有显式的拓扑约束，但相邻垃圾桶在功能分区、客流活动、商业密度和日常使用模式上往往具有相关性。因此，利用经纬度构建邻接图是一种具有工程可解释性的先验方式。与大量交通预测研究依赖固定路网不同，本文使用基于地理距离的 KNN 或距离阈值图，将空间先验引入多桶联合预测过程。这样的图结构虽然较为粗粒度，但能够在缺乏真实清运路线或细粒度行为数据时，为数据稀缺桶提供跨节点的信息借用能力。
+  </p>
+  <p>
+    需要指出的是，现有大多数时空图预测工作默认各节点信号同步采样，而本文面对的垃圾桶传感器数据具有显著异步性。因此，本文并未直接套用标准 STGNN 框架，而是在时间编码阶段先处理不规则间隔，再利用 GAT 在桶级节点表示上进行空间聚合。这种“先时间感知、后图传播”的组合更符合本任务的数据生成机制。
+  </p>
+
+  <h3>2.4 General Time-Series Forecasting Models and Positioning of This Work</h3>
+  <p>
+    近年来，通用时间序列预测模型持续快速发展。Informer[17]、Autoformer[18]、PatchTST[19] 和 TimesNet[20] 等模型在长序列预测任务上取得了显著进展，推动了 Transformer 及其变体在时间序列分析中的广泛应用。这些方法在规则采样、长预测视界和大规模基准数据集上展示了强大性能，也为时间依赖建模提供了新的结构设计思路。
+  </p>
+  <p>
+    但对于本文所研究的智能垃圾桶场景，这类模型并不能直接解决关键问题。首先，主流 Transformer 类模型大多默认输入序列在时间轴上等间隔展开，若直接应用于异步传感器序列，通常需要额外插值、重采样或复杂的时间嵌入机制。其次，垃圾桶数据在样本规模、节点数量和目标变量动态范围上，与公开长序列预测基准存在明显差异。最后，本文更关注“多桶异步观测 + 长尾分布 + 空间先验”这一更具部署约束的组合问题。因此，本文的模型定位并非追求通用长序列预测基准上的最新性能，而是设计一个能够兼顾不规则时间建模、跨桶知识共享和低资源桶泛化能力的轻量而可解释的预测框架。
+  </p>
+  <p>
+    总体而言，现有文献分别为智能垃圾管理、不规则时序建模和时空图学习提供了重要基础，但尚缺少一条能够同时整合这三类需求、并面向真实多桶长尾数据集进行系统验证的技术路线。本文试图弥补这一空白：通过 TISE 建模不规则采样，通过共享 LSTM 捕获桶内时间动态，通过基于地理邻接的 GAT 聚合跨桶信息，并结合 high/mid/low 分层评测与两阶段训练，更完整地回应真实智能环卫场景中的预测挑战。
+  </p>
+
+  <h2>English Draft</h2>
+
+  <h3>2 Related Work</h3>
+  <p>
+    Prior studies most relevant to this work can be grouped into four lines: smart waste management and smart-bin systems, learning from irregularly sampled time series, spatial-temporal graph neural networks, and general time-series forecasting models. Unlike conventional studies that focus only on route optimization or single-bin monitoring, our task lies in a more challenging deployment-oriented setting where multiple bins report asynchronously, sampling intervals are highly irregular, record counts are long-tailed across bins, and geographically nearby bins may share latent usage patterns. As a result, methods designed for regularly sampled sequences or isolated single-bin prediction are often insufficient for robust real-world forecasting.
+  </p>
+
+  <h3>2.1 Smart Waste Management and Bin Fill-Level Forecasting</h3>
+  <p>
+    In smart-city and municipal IoT applications, sensorized waste bins, wireless communication, and data-driven scheduling have gradually become central components of intelligent waste management systems. Existing review studies have examined this area from the perspectives of system architecture, sensing devices, communication protocols, edge platforms, and vehicle routing, and have consistently highlighted the transition from reactive monitoring to prediction-driven operation [1-3]. Arthur et al. [2], for example, provide a comprehensive survey of smart dustbin systems and show how the field is evolving from simple threshold-based alerting toward integrated IoT and deep-learning pipelines. Sosunova and Porras [3] further emphasize that effective smart waste management requires the coordination of sensing, cloud platforms, and optimization modules at the city scale.
+  </p>
+  <p>
+    Compared with system-level reviews, studies directly addressing fill-level forecasting are still limited. BIN-CT proposed by Ferrer and Alba [4] is one of the representative early efforts that explicitly combines container-level fill prediction with route planning, demonstrating the operational value of forecasting for collection optimization. Ahmed et al. [5] compare several deep learning models, including 1D-CNN, LSTM, GRU, and Bi-LSTM, for predicting the status of municipal waste in smart bins and show that sequential models can be effective in this application. More recent work has begun to exploit larger-scale IoT data for waste forecasting. For instance, a recent AutoML-assisted deep learning framework uses data from thousands of smart recycling bins to perform real-time forecasting across multiple waste categories [6], suggesting that both data scale and predictive granularity are increasing rapidly.
+  </p>
+  <p>
+    Nevertheless, most existing studies assume either relatively regular observations or a single-bin/single-region setting, and only a few address two practical issues that are crucial in real deployments: highly irregular reporting intervals and severe data imbalance across bins. This motivates us to reformulate smart-bin forecasting as a multi-node irregular time-series prediction problem and to further incorporate spatial priors and stratified evaluation into the modeling pipeline.
+  </p>
+
+  <h3>2.2 Learning from Irregularly Sampled Time Series</h3>
+  <p>
+    Learning from irregularly sampled time series has become an important topic in machine learning. The survey by Shukla and Marlin [7] organizes existing methods into several major families, including discretization-based methods, interpolation-based methods, recurrent models, continuous-time dynamical systems, and attention-based approaches. A key insight shared by these methods is that elapsed time should not be treated as a trivial side feature; instead, it fundamentally determines how informative past observations remain and how temporal dependencies should be interpreted.
+  </p>
+  <p>
+    Among irregular-time models, GRU-D [8] is one of the most influential approaches. It introduces explicit exponential decay to modify inputs and hidden states according to the elapsed time, thereby capturing the intuition that older observations become less reliable as the gap since the last measurement increases. This idea is especially relevant for sensor monitoring applications, where a long interval often implies that the previous state is stale. In parallel, Time2Vec [9] proposes a learnable representation of time using a linear component and multiple periodic components, offering a compact way to encode temporal patterns beyond fixed positional schemes. mTAN [10] further addresses asynchronous observations through continuous-time embeddings and time-aware attention.
+  </p>
+  <p>
+    More expressive continuous-time approaches, such as Latent ODE [11] and Neural CDE [12], model hidden-state evolution between observations via differential equations. Although they are elegant and flexible, they usually introduce higher training and inference costs. In contrast, the TISE module adopted in this work is designed with practical IoT forecasting in mind. It combines periodic encoding, exponential decay, and linear time mapping, and then uses a decay-guided gating mechanism to modulate input features. In this sense, our design can be viewed as a task-oriented integration of the ideas behind Time2Vec and GRU-D, favoring interpretability, computational simplicity, and deployment stability for sparse and irregular smart-bin telemetry.
+  </p>
+
+  <h3>2.3 Spatial-Temporal Graph Learning for Urban Sensing</h3>
+  <p>
+    With the growing scale of urban sensing data, graph neural networks have become a mainstream tool for modeling spatial dependence. Graph Attention Networks (GAT) [13] learn adaptive neighbor weights via attention and therefore avoid the limitation of treating all neighbors uniformly. DCRNN [14] and STGCN [15] further demonstrate in traffic forecasting that combining graph structure with temporal modeling is highly effective for capturing spatial-temporal dependencies. Recent survey work also confirms that spatial-temporal graph neural networks have become a core paradigm in urban computing applications, including transportation, environment, climate, and public safety [16].
+  </p>
+  <p>
+    For smart-bin fill-level forecasting, spatial dependence is less explicit than in road networks, but geographically nearby bins may still share correlated usage patterns due to similar human mobility, commercial density, and functional zoning. Therefore, constructing a graph from geographic proximity offers an interpretable engineering prior. Unlike traffic forecasting studies that rely on explicit road connectivity, our work uses K-nearest-neighbor or distance-threshold graphs derived from bin coordinates to support joint prediction across bins. While such a graph is admittedly coarse, it provides a practical mechanism for transferring information from data-rich bins to data-poor bins when route data or finer behavioral signals are unavailable.
+  </p>
+  <p>
+    It is also important to note that most existing spatial-temporal graph models assume synchronized node observations, whereas the smart-bin data studied here are strongly asynchronous. For that reason, we do not directly apply a standard STGNN architecture. Instead, we first encode irregular temporal gaps through a dedicated time-aware module and then perform graph-based aggregation over bin-level representations. This “time-aware encoding before graph propagation” design is better aligned with the data-generation process of municipal smart-bin telemetry.
+  </p>
+
+  <h3>2.4 General Forecasting Models and the Position of This Work</h3>
+  <p>
+    General-purpose time-series forecasting models have advanced rapidly in recent years. Informer [17], Autoformer [18], PatchTST [19], and TimesNet [20] have significantly improved long-sequence forecasting performance and have pushed Transformer-based architectures to the forefront of the field. These models provide powerful design ideas for temporal dependency modeling, especially under regular sampling, long horizons, and large benchmark datasets.
+  </p>
+  <p>
+    However, the smart-bin setting considered in this paper differs from those benchmark scenarios in several important ways. First, most Transformer-style forecasting models implicitly assume regularly spaced inputs and often require resampling, interpolation, or additional temporal embeddings when applied to asynchronous sensor streams. Second, smart-bin data differ substantially in sample size, node count, and target dynamics from the large public benchmarks used in generic forecasting research. Third, our goal is not merely to improve prediction on a standard forecasting benchmark, but to address the combined challenge of asynchronous observations, long-tailed node resources, and spatial priors in a realistic municipal IoT deployment.
+  </p>
+  <p>
+    Overall, the existing literature provides strong foundations for smart waste management, irregular time-series learning, and spatial-temporal graph modeling, yet there remains limited work that integrates all three perspectives in a unified framework and evaluates them systematically on a real multi-bin long-tail dataset. This is the gap targeted by our study. We model irregular sampling through TISE, capture within-bin dynamics using a shared LSTM backbone, propagate cross-bin information through a geographically constructed GAT, and emphasize stratified evaluation and two-stage training to better address the predictive challenges of real smart waste IoT systems.
+  </p>
+
+  <h2>Reference Pool for This Draft</h2>
+  <ul>
+    <li>[1] Fang et al. Artificial intelligence for waste management in smart cities: a review. Environmental Chemistry Letters, 2023.</li>
+    <li>[2] Arthur, Shoba, Pandey. A survey of smart dustbin systems using the IoT and deep learning. Artificial Intelligence Review, 2024.</li>
+    <li>[3] Sosunova, Porras. IoT-Enabled Smart Waste Management Systems for Smart Cities: A Systematic Review. IEEE Access, 2022.</li>
+    <li>[4] Ferrer, Alba. BIN-CT: Urban waste collection based on predicting the container fill level. Computers and Electronics in Agriculture, 2019.</li>
+    <li>[5] Ahmed et al. Forecasting the Status of Municipal Waste in Smart Bins Using Deep Learning. International Journal of Environmental Research and Public Health, 2022.</li>
+    <li>[6] A Novel IoT-based deep learning framework for real-time waste forecasting: Optimizing multi-waste categories using AutoML. Resources, Conservation and Recycling, 2025.</li>
+    <li>[7] Shukla, Marlin. A Survey on Principles, Models and Methods for Learning from Irregularly Sampled Time Series. arXiv, 2020.</li>
+    <li>[8] Che, Purushotham, Cho, Sontag, Liu. Recurrent Neural Networks for Multivariate Time Series with Missing Values. Scientific Reports, 2018.</li>
+    <li>[9] Kazemi et al. Time2Vec: Learning a Vector Representation of Time. arXiv, 2019.</li>
+    <li>[10] Shukla, Marlin. Multi-Time Attention Networks for Irregularly Sampled Time Series. ICLR, 2021.</li>
+    <li>[11] Rubanova, Chen, Duvenaud. Latent Ordinary Differential Equations for Irregularly-Sampled Time Series. NeurIPS, 2019.</li>
+    <li>[12] Kidger, Morrill, Foster, Lyons. Neural Controlled Differential Equations for Irregular Time Series. NeurIPS, 2020.</li>
+    <li>[13] Veličković et al. Graph Attention Networks. ICLR, 2018.</li>
+    <li>[14] Li, Yu, Shahabi, Liu. Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting. ICLR, 2018.</li>
+    <li>[15] Yu, Yin, Zhu. Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting. IJCAI, 2018.</li>
+    <li>[16] Jin et al. Spatio-Temporal Graph Neural Networks for Predictive Learning in Urban Computing: A Survey. IEEE TKDE, 2024.</li>
+    <li>[17] Zhou et al. Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting. AAAI, 2021.</li>
+    <li>[18] Wu et al. Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting. NeurIPS, 2021.</li>
+    <li>[19] Nie et al. A Time Series is Worth 64 Words: Long-term Forecasting with Transformers. ICLR, 2023.</li>
+    <li>[20] Wu et al. TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis. ICLR, 2023.</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,6 @@
+﻿Time;Ubidots Apilabel;Battery;Distance;Full Level;Position;Description;Geolocation;Change in Volume;Full Empty Duration;Location Description;Location Area;delete_flag
+2025-09-22T02:57:03+10:00;24e124713c451980;43.0;348.0;602.0;0.0;Moruya Swans Takeaway;-35.90921, 150.08161;12.0;;Moruya - Central;Central;no
+2025-09-22T03:07:03+10:00;24e124713c451980;43.0;352.0;598.0;0.0;Moruya Swans Takeaway;-35.90921, 150.08161;-1.0;;Moruya - Central;Central;no
+2025-09-22T05:07:03+10:00;24e124713c451980;43.0;377.0;573.0;0.0;Moruya Swans Takeaway;-35.90921, 150.08161;-7.0;;Moruya - Central;Central;no
+2025-09-22T16:57:01+10:00;24e124713c451980;43.0;369.0;581.0;0.0;Moruya Swans Takeaway;-35.90921, 150.08161;2.0;;Moruya - Central;Central;no
+2025-09-22T18:47:01+10:00;24e124713c451980;43.0;385.0;565.0;0.0;Moruya Swans Takeaway;-35.90921, 150.08161;-4.0;;Moruya - Central;Central;no
